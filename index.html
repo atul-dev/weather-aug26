@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather App with Autocomplete</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; max-width: 600px; margin: 0 auto; }
+    #city { width: 80%; padding: 8px; font-size: 1rem; }
+    #suggestions {
+      border: 1px solid #ccc;
+      border-top: none;
+      max-height: 150px;
+      overflow-y: auto;
+      background: white;
+      display: none;
+    }
+    .suggestion-item {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .suggestion-item:hover {
+      background: #f0f0f0;
+    }
+    #weather { margin-top: 1rem; font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>🌤️ Weather App</h1>
+  <input type="text" id="city" placeholder="Start typing a city..." autocomplete="off">
+  <div id="suggestions"></div>
+  <button onclick="getWeather()" style="margin-top: 10px;">Get Weather</button>
+  <div id="weather"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
