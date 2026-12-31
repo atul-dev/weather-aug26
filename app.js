@@ -1,5 +1,21 @@
 // Get your free API key at https://openweathermap.org/api
-const API_KEY = '2939dd5e6594beae1fd4732ac0c4b09b'; // ← Replace this!
+// The key is not stored in this repository. It comes from config.js (ignored by
+// git, copy config.example.js) or, if that file is missing, from the key you
+// type once into the page, which is kept in this browser's localStorage.
+const API_KEY_STORAGE = 'owmApiKey';
+let API_KEY = (window.WEATHER_CONFIG && window.WEATHER_CONFIG.apiKey) || localStorage.getItem(API_KEY_STORAGE) || '';
+
+function ensureApiKey() {
+  if (API_KEY) return true;
+  const entered = (window.prompt('Enter your OpenWeather API key (it stays in this browser):') || '').trim();
+  if (!entered) {
+    document.getElementById('weather').textContent = 'An OpenWeather API key is needed. See README.md.';
+    return false;
+  }
+  API_KEY = entered;
+  localStorage.setItem(API_KEY_STORAGE, entered);
+  return true;
+}
 
 
 const cityInput = document.getElementById('city');
@@ -12,6 +28,7 @@ cityInput.addEventListener('input', async () => {
     hideSuggestions();
     return;
   }
+  if (!ensureApiKey()) return;
 
   try {
     const res = await fetch(
@@ -65,6 +82,7 @@ document.addEventListener('click', (e) => {
 async function getWeather() {
   const city = cityInput.value.trim();
   if (!city) return;
+  if (!ensureApiKey()) return;
 
   try {
     const res = await fetch(
